@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bıyıklı Reis Vintage — The Game</title>
+
+<style>
+:root{
+  --bg:#f7efe0; --mint:#bcd7cf; --accent:#1ea093;
+  --text:#222; --btn:#10a37f; --btn2:#0e8a6b; --ink:#3a2b1a;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);}
+
+.game-wrap{
+  max-width:600px;margin:0 auto;padding:20px;text-align:center;
+}
+
+h1{font-size:28px;margin-top:20px;color:var(--ink);font-weight:700;}
+
+.start-btn, .option{
+  background:var(--btn);
+  color:#fff;
+  padding:14px 22px;
+  border-radius:10px;
+  font-size:18px;
+  border:none;
+  cursor:pointer;
+  margin-top:20px;
+  transition:0.2s;
+}
+.start-btn:hover, .option:hover{
+  background:var(--btn2);
+}
+
+.hidden{display:none}
+
+.question-box{
+  margin-top:30px;
+  padding:20px;
+  background:white;
+  border-radius:14px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.option{
+  width:100%;
+  margin:10px 0;
+}
+
+.result{
+  font-size:22px;
+  font-weight:700;
+  color:var(--accent);
+  margin-top:30px;
+}
+
+.code-box{
+  margin-top:20px;
+  padding:20px;
+  background:#fff;
+  border-radius:12px;
+  border:2px dashed var(--accent);
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink);
+}
+
+img.quest-img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-wrap">
+
+  <h1>Bıyıklı Reis Vintage — The Game</h1>
+
+  <button class="start-btn" onclick="startGame()">BAŞLA</button>
+
+  <div id="game" class="hidden">
+
+    <div id="questionBox" class="question-box">
+      <img id="questImage" class="quest-img" src="" alt="">
+      <div id="questionText" style="font-size:20px;font-weight:600;"></div>
+      <button class="option" onclick="answer(1)" id="opt1"></button>
+      <button class="option" onclick="answer(2)" id="opt2"></button>
+      <button class="option" onclick="answer(3)" id="opt3"></button>
+    </div>
+
+    <div id="resultScreen" class="hidden">
+      <div class="result">Tebrikler! Oyunu bitirdin 🎉</div>
+      <div class="code-box">İNDİRİM KODUN: <span style="color:red">BRV50</span></div>
+      <p style="margin-top:10px;">%50 indirim için mağazada göster.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+let step = 0;
+
+const questions = [
+  {
+    img: "1d5ec27a-3026-4d10-8f41-096f0a4a70c3.jpeg",
+    q: "Hangi ürün daha nostaljik?",
+    a1: "Deri ceket",
+    a2: "90’lar gömleği",
+    a3: "Kazak"
+  },
+  {
+    img: "ed3001c4-e8b7-4cdf-8d51-6b55b071fce5.jpeg",
+    q: "Bıyıklı Reis Vintage’in fiyat aralığı nedir?",
+    a1: "100–200 TL",
+    a2: "500 TL sabit",
+    a3: "1500 TL"
+  }
+];
+
+function startGame(){
+  document.querySelector(".start-btn").style.display="none";
+  document.getElementById("game").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion(){
+  const q = questions[step];
+  document.getElementById("questImage").src = q.img;
+  document.getElementById("questionText").innerText = q.q;
+  document.getElementById("opt1").innerText = q.a1;
+  document.getElementById("opt2").innerText = q.a2;
+  document.getElementById("opt3").innerText = q.a3;
+}
+
+function answer(x){
+  step++;
+  if(step >= questions.length){
+    finishGame();
+  } else {
+    loadQuestion();
+  }
+}
+
+function finishGame(){
+  document.getElementById("questionBox").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
